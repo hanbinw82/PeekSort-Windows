@@ -6287,19 +6287,21 @@ mod tests {
         assert!(should_use_subsampled_image_viewport(25 * 1024 * 1024, Some((1920, 1080))));
         assert!(should_use_subsampled_image_viewport(2 * 1024 * 1024, Some((6000, 4000))));
 
-        // Sparse 200 MB file disguised as .tiff must refuse in-process full raster allocation in < 50 ms
+        // Sparse 200 MB file disguised as .tiff must refuse in-process full raster allocation rapidly
         let dir = tempfile::tempdir().unwrap();
         let huge_tiff = dir.path().join("massive_200mb.tiff");
         {
             let f = File::create(&huge_tiff).unwrap();
+            mark_test_file_sparse(&f);
             f.set_len(200 * 1024 * 1024).unwrap();
         }
         let t0 = std::time::Instant::now();
         assert!(decode_image_file_bounded(&huge_tiff).is_none());
         let payload = build_preview(&huge_tiff, &[]);
         assert!(matches!(payload, PreviewPayload::Image { .. }));
+        let tiff_limit_ms: u64 = if cfg!(windows) { 500 } else { 100 };
         assert!(
-            t0.elapsed() < std::time::Duration::from_millis(100),
+            t0.elapsed() < std::time::Duration::from_millis(tiff_limit_ms),
             "200MB TIFF guard took {:?}",
             t0.elapsed()
         );

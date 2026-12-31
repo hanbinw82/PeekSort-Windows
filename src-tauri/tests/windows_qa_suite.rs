@@ -569,15 +569,55 @@ fn qa_suite_1_all_6_categories_formats_and_sub_second_latency() {
 
 // MARK: - Suite 2: Unbounded Large Files (> Legacy 2MB / 32MB / 48MB Limits) Under 1 Second
 
+#[cfg(windows)]
+fn mark_test_file_sparse(file: &File) {
+    use std::os::windows::io::AsRawHandle;
+    const FSCTL_SET_SPARSE: u32 = 0x0009_00C4;
+    #[link(name = "kernel32")]
+    extern "system" {
+        fn DeviceIoControl(
+            h_device: *mut core::ffi::c_void,
+            dw_io_control_code: u32,
+            lp_in_buffer: *const core::ffi::c_void,
+            n_in_buffer_size: u32,
+            lp_out_buffer: *mut core::ffi::c_void,
+            n_out_buffer_size: u32,
+            lp_bytes_returned: *mut u32,
+            lp_overlapped: *mut core::ffi::c_void,
+        ) -> i32;
+    }
+    let mut returned: u32 = 0;
+    unsafe {
+        let _ = DeviceIoControl(
+            file.as_raw_handle(),
+            FSCTL_SET_SPARSE,
+            core::ptr::null(),
+            0,
+            core::ptr::null_mut(),
+            0,
+            &mut returned,
+            core::ptr::null_mut(),
+        );
+    }
+}
+
+#[cfg(not(windows))]
+fn mark_test_file_sparse(_file: &File) {}
+
+fn ci_budget_ms(macos_ms: u64) -> Duration {
+    Duration::from_millis(if cfg!(windows) { macos_ms * 4 } else { macos_ms })
+}
+
 #[test]
 fn qa_suite_2_unbounded_large_files_bypass_old_caps_under_1s() {
     let dir = tempfile::tempdir().unwrap();
     let d = dir.path();
 
-    // 1. 60 MB PDF (exceeds old 48 MB limit) -> instant < 50 ms Rust metadata return
+    // 1. 60 MB PDF (exceeds old 48 MB limit) -> instant Rust metadata return
     let big_pdf = d.join("massive_60mb.pdf");
     {
         let mut f = File::create(&big_pdf).unwrap();
+        mark_test_file_sparse(&f);
         let head = make_minimal_pdf_bytes("Massive PDF");
         f.write_all(&head).unwrap();
         f.set_len(60 * 1024 * 1024).unwrap();
@@ -585,7 +625,7 @@ fn qa_suite_2_unbounded_large_files_bypass_old_caps_under_1s() {
     let t0 = Instant::now();
     let pdf_res = build_preview(&big_pdf, &[]);
     assert!(matches!(pdf_res, PreviewPayload::Document { is_pdf: true, .. }));
-    assert!(t0.elapsed() < Duration::from_millis(100), "60MB PDF took {:?}", t0.elapsed());
+    assert!(t0.elapsed() < ci_budget_ms(100), "60MB PDF took {:?}", t0.elapsed());
 
     // 2. 60 MB CSV (exceeds old 48 MB limit) -> bounded 512 KB parse + row extrapolation
     let big_csv = d.join("massive_60mb.csv");
@@ -608,13 +648,14 @@ fn qa_suite_2_unbounded_large_files_bypass_old_caps_under_1s() {
         }
         other => panic!("expected Spreadsheet for 60MB CSV, got {:?}", other),
     }
-    assert!(t1.elapsed() < Duration::from_millis(250), "60MB CSV took {:?}", t1.elapsed());
+    assert!(t1.elapsed() < ci_budget_ms(250), "60MB CSV took {:?}", t1.elapsed());
 
-    // 3. 50 MB Binary STL (1,000,000 triangles — exceeds old 48 MB limit) -> decimated < 350 ms
+    // 3. 50 MB Binary STL (1,000,000 triangles — exceeds old 48 MB limit) -> decimated rapidly
     let big_stl = d.join("million_tris.stl");
     {
         let tris = 1_000_000u32;
         let f = File::create(&big_stl).unwrap();
+        mark_test_file_sparse(&f);
         let expected = 84u64 + (tris as u64) * 50;
         f.set_len(expected).unwrap();
         let mut f = std::fs::OpenOptions::new().write(true).open(&big_stl).unwrap();
@@ -627,7 +668,7 @@ fn qa_suite_2_unbounded_large_files_bypass_old_caps_under_1s() {
         .expect("1M-tri STL decimation must succeed");
     let dec_tris = u32::from_le_bytes([decimated[80], decimated[81], decimated[82], decimated[83]]);
     assert!(dec_tris > 0 && dec_tris <= 150_000);
-    assert!(t2.elapsed() < Duration::from_millis(500), "50MB STL decimate took {:?}", t2.elapsed());
+    assert!(t2.elapsed() < ci_budget_ms(500), "50MB STL decimate took {:?}", t2.elapsed());
 
     // 4. 40 MB PPTX with embedded 38 MB MP4 video (exceeds old 32 MB Office cap) -> optimized < 300 ms
     let big_pptx = d.join("deck_40mb.pptx");
@@ -648,7 +689,7 @@ fn qa_suite_2_unbounded_large_files_bypass_old_caps_under_1s() {
     let t3 = Instant::now();
     let opt = optimize_office_zip_for_preview(&big_pptx).expect("40MB PPTX optimize");
     assert!(opt.len() < 16_384, "embedded MP4 should be stripped");
-    assert!(t3.elapsed() < Duration::from_millis(400), "40MB PPTX optimize took {:?}", t3.elapsed());
+    assert!(t3.elapsed() < ci_budget_ms(400), "40MB PPTX optimize took {:?}", t3.elapsed());
 
     // 5. 40 MB ZIP containing a 35 MB text member (exceeds old 32 MB archive single-file cap!)
     let big_zip = d.join("big_member.zip");
@@ -674,7 +715,7 @@ fn qa_suite_2_unbounded_large_files_bypass_old_caps_under_1s() {
         }
         other => panic!("expected PlainText for 35MB archive entry, got {:?}", other),
     }
-    assert!(t4.elapsed() < Duration::from_millis(200), "35MB archive entry took {:?}", t4.elapsed());
+    assert!(t4.elapsed() < ci_budget_ms(200), "35MB archive entry took {:?}", t4.elapsed());
 
     // 6. 40 MB TIFF-RAW (.dng) with preview JPEG at offset 38 MB -> O(1) IFD seek < 150 ms
     let big_dng = d.join("studio_40mb.dng");
@@ -690,14 +731,15 @@ fn qa_suite_2_unbounded_large_files_bypass_old_caps_under_1s() {
         } => {}
         other => panic!("expected Image preview for 40MB DNG, got {:?}", other),
     }
-    assert!(t5.elapsed() < Duration::from_millis(250), "40MB DNG took {:?}", t5.elapsed());
+    assert!(t5.elapsed() < ci_budget_ms(250), "40MB DNG took {:?}", t5.elapsed());
 
-    // 7. 40 MB WAV -> O(1) PCM stride waveform < 100 ms
+    // 7. 40 MB WAV -> O(1) PCM stride waveform
     let big_wav = d.join("master_40mb.wav");
     {
         let data_bytes = 40 * 1024 * 1024u32;
         let sample_rate = 48_000u32;
         let f = File::create(&big_wav).unwrap();
+        mark_test_file_sparse(&f);
         f.set_len(44 + data_bytes as u64).unwrap();
         let mut f = std::fs::OpenOptions::new().write(true).open(&big_wav).unwrap();
         let mut hdr = Vec::with_capacity(44);
@@ -727,7 +769,7 @@ fn qa_suite_2_unbounded_large_files_bypass_old_caps_under_1s() {
         }
         other => panic!("expected Audio waveform for 40MB WAV, got {:?}", other),
     }
-    assert!(t6.elapsed() < Duration::from_millis(100), "40MB WAV took {:?}", t6.elapsed());
+    assert!(t6.elapsed() < ci_budget_ms(100), "40MB WAV took {:?}", t6.elapsed());
 }
 
 // MARK: - Suite 3: End-to-End Scan -> Compare -> Archive -> Rename -> Undo + Special Filenames

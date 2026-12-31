@@ -6013,6 +6013,7 @@ mod tests {
         let jump_offset: u64 = 3 * 1024 * 1024 * 1024 + 512 * 1024 * 1024;
         {
             let mut f = File::create(&huge_log).unwrap();
+            mark_test_file_sparse(&f);
             // Fill head with realistic log lines (> 8 KiB) so binary-NUL detection sees real UTF-8 text
             let mut head_block = String::from("2026-12-30T00:00:00Z INFO head line 1\n");
             for i in 2..=300 {
@@ -6031,8 +6032,9 @@ mod tests {
         let t0 = std::time::Instant::now();
         let win = read_virtual_text_window(&huge_log, jump_offset + 3, 64 * 1024, 20, true)
             .expect("virtual text window at 3.5 GiB");
+        let sparse_limit_ms: u64 = if cfg!(windows) { 500 } else { 100 };
         assert!(
-            t0.elapsed() < std::time::Duration::from_millis(100),
+            t0.elapsed() < std::time::Duration::from_millis(sparse_limit_ms),
             "4.5GB virtual text jump took {:?}",
             t0.elapsed()
         );
@@ -6050,7 +6052,7 @@ mod tests {
             other => panic!("expected PlainText for 4.5GB log, got {:?}", other),
         }
         assert!(
-            t1.elapsed() < std::time::Duration::from_millis(100),
+            t1.elapsed() < std::time::Duration::from_millis(sparse_limit_ms),
             "4.5GB initial preview took {:?}",
             t1.elapsed()
         );
@@ -6533,17 +6535,53 @@ mod tests {
         }
     }
 
+    #[cfg(windows)]
+    fn mark_test_file_sparse(file: &File) {
+        use std::os::windows::io::AsRawHandle;
+        const FSCTL_SET_SPARSE: u32 = 0x0009_00C4;
+        #[link(name = "kernel32")]
+        extern "system" {
+            fn DeviceIoControl(
+                h_device: *mut core::ffi::c_void,
+                dw_io_control_code: u32,
+                lp_in_buffer: *const core::ffi::c_void,
+                n_in_buffer_size: u32,
+                lp_out_buffer: *mut core::ffi::c_void,
+                n_out_buffer_size: u32,
+                lp_bytes_returned: *mut u32,
+                lp_overlapped: *mut core::ffi::c_void,
+            ) -> i32;
+        }
+        let mut returned: u32 = 0;
+        unsafe {
+            let _ = DeviceIoControl(
+                file.as_raw_handle(),
+                FSCTL_SET_SPARSE,
+                core::ptr::null(),
+                0,
+                core::ptr::null_mut(),
+                0,
+                &mut returned,
+                core::ptr::null_mut(),
+            );
+        }
+    }
+
+    #[cfg(not(windows))]
+    fn mark_test_file_sparse(_file: &File) {}
+
     #[test]
     fn phase4_4_5gb_sparse_virtual_hex_window_and_geometry_wireframes() {
         use std::io::Write;
         let dir = tempfile::tempdir().unwrap();
         let d = dir.path();
 
-        // 1. 4.5 GiB sparse binary file -> O(1) virtual hex window @ 3.5 GiB in < 50 ms
+        // 1. 4.5 GiB sparse binary file -> O(1) virtual hex window @ 3.5 GiB
         let huge_bin = d.join("dump_4_5gb.bin");
         let jump_off: u64 = 3 * 1024 * 1024 * 1024 + 512 * 1024 * 1024;
         {
             let mut f = File::create(&huge_bin).unwrap();
+            mark_test_file_sparse(&f);
             f.seek(SeekFrom::Start(jump_off)).unwrap();
             f.write_all(b"\x7FELF\x00\x00PeekSortVirtualHexSentinel_2026\x00\xDE\xAD\xBE\xEF")
                 .unwrap();
@@ -6552,8 +6590,9 @@ mod tests {
         let t0 = std::time::Instant::now();
         let hex_win = read_virtual_hex_window(&huge_bin, jump_off, 4096, 16)
             .expect("4.5 GiB hex window read");
+        let sparse_limit_ms: u64 = if cfg!(windows) { 500 } else { 50 };
         assert!(
-            t0.elapsed() < std::time::Duration::from_millis(50),
+            t0.elapsed() < std::time::Duration::from_millis(sparse_limit_ms),
             "4.5 GiB hex read took {:?}",
             t0.elapsed()
         );

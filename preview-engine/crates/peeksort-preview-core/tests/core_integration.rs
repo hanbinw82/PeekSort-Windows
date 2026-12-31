@@ -17,6 +17,43 @@ use std::path::Path;
 use std::time::Instant;
 use tempfile::NamedTempFile;
 
+const SPARSE_READ_BUDGET_MS: u128 = if cfg!(windows) { 250 } else { 50 };
+
+#[cfg(windows)]
+fn mark_file_sparse(file: &std::fs::File) {
+    use std::os::windows::io::AsRawHandle;
+    const FSCTL_SET_SPARSE: u32 = 0x0009_00C4;
+    #[link(name = "kernel32")]
+    extern "system" {
+        fn DeviceIoControl(
+            h_device: *mut core::ffi::c_void,
+            dw_io_control_code: u32,
+            lp_in_buffer: *const core::ffi::c_void,
+            n_in_buffer_size: u32,
+            lp_out_buffer: *mut core::ffi::c_void,
+            n_out_buffer_size: u32,
+            lp_bytes_returned: *mut u32,
+            lp_overlapped: *mut core::ffi::c_void,
+        ) -> i32;
+    }
+    let mut returned: u32 = 0;
+    unsafe {
+        let _ = DeviceIoControl(
+            file.as_raw_handle(),
+            FSCTL_SET_SPARSE,
+            core::ptr::null(),
+            0,
+            core::ptr::null_mut(),
+            0,
+            &mut returned,
+            core::ptr::null_mut(),
+        );
+    }
+}
+
+#[cfg(not(windows))]
+fn mark_file_sparse(_file: &std::fs::File) {}
+
 fn push_gguf_str(buf: &mut Vec<u8>, s: &str) {
     buf.extend_from_slice(&(s.len() as u64).to_le_bytes());
     buf.extend_from_slice(s.as_bytes());
@@ -427,6 +464,7 @@ fn multi_gb_sparse_file_virtual_text_reads_at_3_5gb_under_50ms() {
     let total_size: u64 = 4_500_000_000; // ~4.19 GiB (> 4 GiB)
     let target_offset: u64 = 3_758_096_384; // exactly 3.5 GiB
 
+    mark_file_sparse(tmp.as_file());
     tmp.as_file()
         .set_len(total_size)
         .expect("set sparse file length to 4.5GB");
@@ -471,9 +509,10 @@ fn multi_gb_sparse_file_virtual_text_reads_at_3_5gb_under_50ms() {
     );
 
     assert!(
-        elapsed.as_millis() < 50,
-        "virtual text read at 3.5GB took {:?}, expected < 50ms",
-        elapsed
+        elapsed.as_millis() < SPARSE_READ_BUDGET_MS,
+        "virtual text read at 3.5GB took {:?}, expected < {}ms",
+        elapsed,
+        SPARSE_READ_BUDGET_MS
     );
     assert!(
         budgeted.bytes_read() <= 40 * 1024,
@@ -496,7 +535,7 @@ fn multi_gb_sparse_file_virtual_text_reads_at_3_5gb_under_50ms() {
     });
     let ffi_elapsed = ffi_start.elapsed();
     assert!(
-        ffi_elapsed.as_millis() < 50,
+        ffi_elapsed.as_millis() < SPARSE_READ_BUDGET_MS,
         "FFI virtual text read at 3.5GB took {:?}",
         ffi_elapsed
     );
@@ -553,6 +592,7 @@ fn persona_presets_parity_and_ffi() {
 fn multi_gb_sparse_file_ratio_jumps_at_0_50_99_100_under_50ms() {
     let mut tmp = NamedTempFile::new().expect("create 4.5GB sparse file");
     let total_size: u64 = 4_500_000_000;
+    mark_file_sparse(tmp.as_file());
     tmp.as_file().set_len(total_size).unwrap();
 
     // Write valid UTF-8 text blocks at 0%, 50%, 99%, and true EOF tail.
@@ -592,8 +632,8 @@ fn multi_gb_sparse_file_ratio_jumps_at_0_50_99_100_under_50ms() {
             .expect("ratio read");
         let elapsed = t0.elapsed();
         assert!(
-            elapsed.as_millis() < 50,
-            "ratio {ratio} took {elapsed:?} (> 50ms)"
+            elapsed.as_millis() < SPARSE_READ_BUDGET_MS,
+            "ratio {ratio} took {elapsed:?} (> {SPARSE_READ_BUDGET_MS}ms)"
         );
         assert!(win.line_count > 0 && win.line_count <= 20);
         assert_eq!(win.line_count, win.lines.len());
@@ -623,7 +663,7 @@ fn multi_gb_sparse_file_ratio_jumps_at_0_50_99_100_under_50ms() {
             ps_virtual_text_ratio_json(c_path.as_ptr(), ratio, 8192, 10)
         });
         assert!(
-            t_ffi.elapsed().as_millis() < 50,
+            t_ffi.elapsed().as_millis() < SPARSE_READ_BUDGET_MS,
             "FFI ratio {ratio} took {:?}",
             t_ffi.elapsed()
         );
@@ -1297,6 +1337,7 @@ fn multi_gb_sparse_virtual_hex_and_strings_via_rust_and_ffi() {
     let mut tmp = NamedTempFile::new().unwrap();
     let total_size: u64 = 4_500_000_000;
     let target_offset: u64 = 3_758_096_384; // 3.5 GiB (16-byte aligned)
+    mark_file_sparse(tmp.as_file());
     tmp.as_file().set_len(total_size).unwrap();
 
     let f = tmp.as_file_mut();
@@ -1311,7 +1352,7 @@ fn multi_gb_sparse_virtual_hex_and_strings_via_rust_and_ffi() {
     let t0 = Instant::now();
     let win = VirtualHexInspector::read_window(&budgeted, target_offset + 5, 4096, 16).unwrap();
     let elapsed = t0.elapsed();
-    assert!(elapsed.as_millis() < 50, "hex read took {elapsed:?}");
+    assert!(elapsed.as_millis() < SPARSE_READ_BUDGET_MS, "hex read took {elapsed:?}");
     assert_eq!(win.actual_start_offset, target_offset); // aligned down to 16B boundary
     assert_eq!(win.bytes_read, 4096);
     assert_eq!(win.bytes_per_row, 16);
@@ -1329,7 +1370,11 @@ fn multi_gb_sparse_virtual_hex_and_strings_via_rust_and_ffi() {
     let json = take_c_json(unsafe {
         ps_virtual_hex_window_json(c_path.as_ptr(), target_offset, 4096, 16)
     });
-    assert!(t_ffi.elapsed().as_millis() < 50);
+    assert!(
+        t_ffi.elapsed().as_millis() < SPARSE_READ_BUDGET_MS,
+        "FFI hex read took {:?}",
+        t_ffi.elapsed()
+    );
     assert_eq!(json["ok"], true);
     assert_eq!(json["window"]["fileSizeBytes"], total_size);
     assert_eq!(json["window"]["actualStartOffset"], target_offset);

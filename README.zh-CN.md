@@ -16,6 +16,10 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [下载 Windows 安装包](https://github.com/hanbinw82/PeekSort-Windows/releases) · [macOS 原生版](https://peeksort.web.app)
 
+<br />
+
+<img src="docs/screenshots/01-workbench.jpg" alt="PeekSort for Windows 主工作台" width="100%" />
+
 </div>
 
 ---
@@ -42,6 +46,33 @@
 - **重复与相似文件并排对比**：自动聚合同内容重复文件与相似版本，支持并排画布、推荐保留标记、图片同步缩放与 PDF 同步翻页。
 - **全键盘操作 + 输入法免疫**：基于硬件扫描码路由，在中/日/韩输入法及 QWERTY / QWERTZ / AZERTY 键盘下均不受干扰；核心决策键位支持自定义并自动处理冲突互换。
 - **内置 7 种界面语言**：简体中文、繁體中文、English、日本語、한국어、Deutsch、Français。
+
+---
+
+## 界面预览
+
+<table>
+  <tr>
+    <td width="50%">
+      <img src="docs/screenshots/02-miller-archive.jpg" alt="Miller 多栏归档选择器" width="100%" />
+      <p align="center"><b>Miller 多栏归档选择器（按 <code>M</code>）</b><br />方向键逐层浏览目录、<code>/</code> 模糊搜索、<code>N</code> 新建文件夹、<code>Enter</code> 一键归档。</p>
+    </td>
+    <td width="50%">
+      <img src="docs/screenshots/03-keyboard-shortcuts.jpg" alt="可视化键盘快捷键设置" width="100%" />
+      <p align="center"><b>可视化键位自定义 &amp; 输入法免疫</b><br />硬件扫描码底层路由，中文/日韩输入法下直接生效，改键自动互换冲突键位。</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <img src="docs/screenshots/04-file-types.jpg" alt="9 大文件类型切片与场景预设" width="100%" />
+      <p align="center"><b>9 大文件切片 &amp; 场景预设</b><br />左侧 <code>0–9</code> 快捷键动态映射图片、音视频、文档、压缩包、设计源文件与自定义扩展名。</p>
+    </td>
+    <td width="50%">
+      <img src="docs/screenshots/05-scan-scope.jpg" alt="扫描范围与永不扫描白名单" width="100%" />
+      <p align="center"><b>多模式扫描范围 &amp; 排除保护</b><br />支持全量扫描、常用目录、外接磁盘与自定义文件夹，并配置永不扫描白名单。</p>
+    </td>
+  </tr>
+</table>
 
 ---
 

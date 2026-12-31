@@ -16,6 +16,10 @@ Triage, instant-preview, deduplicate, and safely clean thousands of local files 
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [Download Installer](https://github.com/hanbinw82/PeekSort-Windows/releases) · [macOS Edition](https://peeksort.web.app)
 
+<br />
+
+<img src="docs/screenshots/01-workbench.jpg" alt="PeekSort for Windows Workbench" width="100%" />
+
 </div>
 
 ---
@@ -42,6 +46,33 @@ Cleaning a bloated `Downloads`, `Desktop`, or archive drive on Windows is painfu
 - **Duplicate & Similar File Comparison**: Side-by-side comparison stage for exact duplicates and similar versions, with keep-recommended presets and synchronized image zoom / PDF paging.
 - **Keyboard-First & IME-Immune**: Hardware scan-code routing works reliably under Chinese, Japanese, and Korean IMEs as well as QWERTY / QWERTZ / AZERTY keyboards. Core single-key bindings are customizable with automatic conflict swapping.
 - **7 Built-in UI Languages**: English, 简体中文, 繁體中文, 日本語, 한국어, Deutsch, Français.
+
+---
+
+## Screenshots
+
+<table>
+  <tr>
+    <td width="50%">
+      <img src="docs/screenshots/02-miller-archive.jpg" alt="Miller Columns Archive Picker" width="100%" />
+      <p align="center"><b>Miller Columns Archive Picker (<code>M</code>)</b><br />Browse folders, fuzzy-filter with <code>/</code>, create folders with <code>N</code>, and move with <code>Enter</code>.</p>
+    </td>
+    <td width="50%">
+      <img src="docs/screenshots/03-keyboard-shortcuts.jpg" alt="Interactive Keyboard Shortcuts" width="100%" />
+      <p align="center"><b>Visual IME-Immune Key Rebinding</b><br />Hardware scan-code routing with automatic conflict swapping across QWERTY/QWERTZ/AZERTY/CJK IMEs.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <img src="docs/screenshots/04-file-types.jpg" alt="9 File Type Slices and Persona Presets" width="100%" />
+      <p align="center"><b>9 Dynamic File Slices &amp; Persona Presets</b><br />Map <code>0–9</code> shortcuts to media, docs, archives, design files, code, and custom extensions.</p>
+    </td>
+    <td width="50%">
+      <img src="docs/screenshots/05-scan-scope.jpg" alt="Scan Scope and Exclusions" width="100%" />
+      <p align="center"><b>Flexible Scan Scopes &amp; Protection Rules</b><br />Scan hot spots, full disk, external drives, or custom folders while protecting cloud/dev directories.</p>
+    </td>
+  </tr>
+</table>
 
 ---
 

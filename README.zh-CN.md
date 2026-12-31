@@ -171,9 +171,14 @@ npm run build:with-worker
 
 ---
 
-## 参与贡献
+## 参与贡献与联系作者
 
 欢迎提交 Issue 和 Pull Request！请先阅读 [CONTRIBUTING.md](CONTRIBUTING.md)；如发现安全漏洞，请查看 [SECURITY.md](SECURITY.md)。
+
+- **问题反馈 / 功能建议**：[GitHub Issues](https://github.com/hanbinw82/PeekSort-Windows/issues)
+- **微信联系作者 / 交流反馈**（添加请备注 `PeekSort`）：
+
+<img src="docs/contact-wechat.jpg" alt="作者微信二维码" width="200" />
 
 ## 开源协议
 

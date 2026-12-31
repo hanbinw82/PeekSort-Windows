@@ -203,9 +203,18 @@ Use a Mac too? **PeekSort for macOS** is a native Swift + SwiftUI edition sharin
 
 ---
 
-## Contributing
+## Contributing & Contact
 
-Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request, and check [SECURITY.md](SECURITY.md) for reporting security issues.
+Contributions and feedback are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request, and check [SECURITY.md](SECURITY.md) for reporting security issues.
+
+- **Bug reports & feature requests**: [GitHub Issues](https://github.com/hanbinw82/PeekSort-Windows/issues)
+
+<details>
+<summary><b>WeChat (Chinese Community / Contact Author)</b></summary>
+<br />
+<p>Scan to add the author on WeChat (please note <code>PeekSort</code>):</p>
+<img src="docs/contact-wechat.jpg" alt="Author WeChat QR Code" width="200" />
+</details>
 
 ## License
 

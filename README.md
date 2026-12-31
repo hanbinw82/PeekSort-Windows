@@ -6,14 +6,15 @@
 
 **Keyboard-first, 100% offline file triage & cleanup workbench for Windows.**
 
-Preview, sort, archive, deduplicate, and safely clean thousands of files without ever touching your mouse.
+Triage, instant-preview, deduplicate, and safely clean thousands of local files without touching your mouse — built with **Rust + Tauri 2**. Zero AI, zero telemetry, zero outbound HTTP dependencies.
 
 [![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-2563EB.svg)](LICENSE)
 [![Platform: Windows 10/11](https://img.shields.io/badge/Platform-Windows%2010%2F11-18181B.svg)](https://github.com/hanbinw82/PeekSort-Windows/releases)
-[![Tauri 2 + Rust](https://img.shields.io/badge/Built%20with-Tauri%202%20%2B%20Rust-18181B.svg)](https://v2.tauri.app/)
+[![Built with Rust + Tauri 2](https://img.shields.io/badge/Built%20with-Rust%20%2B%20Tauri%202-18181B.svg)](https://v2.tauri.app/)
 [![100% Offline](https://img.shields.io/badge/Network-Zero%20Requests-167930.svg)](#privacy--safety)
+[![macOS Native Edition](https://img.shields.io/badge/macOS-Native%20App-18181B.svg)](https://peeksort.web.app)
 
-[English](README.md) · [简体中文](README.zh-CN.md)
+[English](README.md) · [简体中文](README.zh-CN.md) · [Download Installer](https://github.com/hanbinw82/PeekSort-Windows/releases) · [macOS Edition](https://peeksort.web.app)
 
 </div>
 
@@ -21,17 +22,25 @@ Preview, sort, archive, deduplicate, and safely clean thousands of files without
 
 ## Why PeekSort?
 
-Most disk cleaners only show treemaps or blind file lists — forcing you to guess what a file actually contains before deleting or organizing it. PeekSort turns file cleanup into a **zero-latency, keyboard-driven review flow**:
+Cleaning a bloated `Downloads`, `Desktop`, or archive drive on Windows is painful because existing tools only solve half the problem:
 
-- **100% Pure Local & Offline** — Zero AI models, zero telemetry, zero HTTP client dependencies, zero network requests. Every parser runs locally on your machine.
-- **Instant Multi-Format Preview Engine** — Inspect 20+ file families in milliseconds without launching external apps:
-  - **Images & Camera RAW**: PNG, JPEG, WebP, animated GIF/WebP, SVG, TIFF, BMP, ICO, PSD, plus embedded preview & EXIF extraction for Camera RAW (`CR2`, `CR3`, `NEF`, `ARW`, `DNG`, etc.)
+| Tool | What it's great at | Where triage breaks down |
+| :--- | :--- | :--- |
+| **WizTree / TreeSize** | Finding huge folders & space hogs | Shows file names and sizes, not file contents — you still have to open each file to decide |
+| **QuickLook / Explorer Preview** | Previewing one file at a time | Slow on heavy formats, breaks on RAW/PSD/archive interiors, no batch triage or atomic undo workflow |
+| **PeekSort** | **Rapid keyboard triage + instant multi-format preview** | Hold `J`/`K` to inspect 20+ formats in milliseconds, `D` to Recycle Bin, `M` to file away in Miller columns, `Z` to undo anything atomically |
+
+### Key Highlights
+
+- **100% Pure Local & Provably Offline** — No AI models, no cloud APIs, no telemetry SDK, no update phone-home. Desktop builds compile with **zero HTTP client dependencies** (`Cargo.toml` is directly auditable).
+- **Zero-Latency Preview Engine (20+ File Families)** — Built in Rust (`preview-engine` + sandboxed worker sidecar) so heavy files open in milliseconds without launching external apps:
+  - **Images & Camera RAW**: PNG, JPEG, WebP, animated GIF/WebP, SVG, TIFF, BMP, ICO, PSD, plus O(1) embedded JPEG & EXIF extraction for Camera RAW (`CR2`, `CR3`, `NEF`, `ARW`, `DNG`, etc.)
   - **PDF & Office Documents**: Fully offline PDF.js canvas viewer (with bundled Adobe CMaps & standard fonts for CJK documents), `DOCX`, `PPTX`, `XLSX` / `XLS` / `ODS` / `CSV` / `TSV` multi-sheet tables, `ODT`, `ODP`, `RTF`, `EML`, Outlook `.msg`, Korean `HWP` / `HWPX`, Japanese Ichitaro `.jtd`
-  - **Archives (Single-File Direct Preview)**: Browse and preview files *inside* `ZIP` (with automatic `Shift_JIS` / `CP949` / `Big5` / `GB18030` filename decoding), `7Z`, `RAR`, `TAR`, `TGZ`, `ZST`, `XZ`, `LZH`, `ISO`, and more via session-isolated temp slots with automatic cleanup
-  - **Creative, Dev & eBook Formats**: Clip Studio Paint (`.clip`), Affinity (`.afdesign` / `.afphoto` / `.afpub`), Procreate, GoodNotes, Notability, MindNode, XMind, Jupyter Notebook (`.ipynb`), EPUB, Kindle (`.mobi` / `.azw3`), JSON / JSONL / Plist tree, read-only SQLite table inspector, Markdown, syntax-highlighted code with O(1) virtualized scrolling, subtitles (`SRT` / `VTT` / `ASS`), 3D models (`GLB` / `GLTF` / `OBJ` / `STL`), fonts, and `.exe` / `.msi` installed-app detection via Windows Registry
+  - **Preview *Inside* Archives Without Extracting**: Browse and inspect files directly inside `ZIP` (with automatic `Shift_JIS` / `CP949` / `Big5` / `GB18030` filename decoding), `7Z`, `RAR`, `TAR`, `TGZ`, `ZST`, `XZ`, `LZH`, `ISO`, and more via session-isolated temp slots with automatic cleanup
+  - **Creative, Dev, Data & eBook Formats**: Clip Studio Paint (`.clip`), Affinity (`.afdesign` / `.afphoto` / `.afpub`), Procreate, GoodNotes, Notability, MindNode, XMind, Jupyter Notebook (`.ipynb`), EPUB, Kindle (`.mobi` / `.azw3`), Parquet (schema + sample rows), GGUF / Safetensors metadata headers, JSON / JSONL / Plist tree, read-only SQLite table inspector, Markdown, O(1) virtualized code/text & hex viewers for multi-GB files, subtitles (`SRT` / `VTT` / `ASS`), 3D models (`GLB` / `GLTF` / `OBJ` / `STL`), fonts, and `.exe` / `.msi` installed-app status via Windows Registry
   - **Audio & Video**: Streaming playback, Symphonia waveform & leading-silence detection, keyframe fallback, and playback speed control
-- **Duplicate & Similar File Comparison**: Side-by-side comparison stage for exact duplicates and visually similar files, with keep-recommended presets and synchronized zoom / PDF paging.
-- **Keyboard-First & IME-Immune**: Hardware scan-code routing works seamlessly under Chinese, Japanese, and Korean IMEs as well as QWERTY / QWERTZ / AZERTY layouts. All core single-key bindings are customizable with automatic conflict swapping.
+- **Duplicate & Similar File Comparison**: Side-by-side comparison stage for exact duplicates and similar versions, with keep-recommended presets and synchronized image zoom / PDF paging.
+- **Keyboard-First & IME-Immune**: Hardware scan-code routing works reliably under Chinese, Japanese, and Korean IMEs as well as QWERTY / QWERTZ / AZERTY keyboards. Core single-key bindings are customizable with automatic conflict swapping.
 - **7 Built-in UI Languages**: English, 简体中文, 繁體中文, 日本語, 한국어, Deutsch, Français.
 
 ---
@@ -61,13 +70,13 @@ Most disk cleaners only show treemaps or blind file lists — forcing you to gue
 
 ## Privacy & Safety
 
-PeekSort is engineered with strict safety invariants:
+PeekSort is engineered with strict local-safety invariants:
 
 1. **Recycle Bin First, Atomic Undo**: Deletions use Windows COM `IFileOperation` (`FOFX_RECYCLEONDELETE`) and track `$I`/`$R` Recycle Bin entries so pressing `Z` restores files to their exact original paths.
 2. **Scoped Session Empty**: PeekSort **never** calls `SHEmptyRecycleBin`. Emptying inside PeekSort only touches items moved to the Recycle Bin by PeekSort during the current session.
 3. **Locking Process Detection**: Uses Windows Restart Manager (`RmGetList`) to identify the exact process locking a file on `ERROR_SHARING_VIOLATION`.
 4. **Cloud Placeholder Protection**: Uses Windows Cloud Filter APIs to detect OneDrive/cloud placeholders without triggering unwanted downloads, and warns before trashing cloud-synced files.
-5. **Out-of-Process Sandboxed Worker**: Heavy binary/format inspection can run inside an isolated `peeksort-preview-worker` sidecar process with length-prefixed JSON IPC and panic isolation.
+5. **Out-of-Process Sandboxed Worker**: Heavy binary/format inspection runs inside an isolated `peeksort-preview-worker` sidecar process with length-prefixed JSON IPC and panic/timeout auto-recovery.
 6. **Zero Network Footprint**: No HTTP client crate, no analytics SDK, no update checker phone-home, and zero outbound requests.
 
 ---
@@ -77,9 +86,11 @@ PeekSort is engineered with strict safety invariants:
 Download the latest Windows installer from the [Releases](https://github.com/hanbinw82/PeekSort-Windows/releases) page:
 
 - **NSIS Installer** (`PeekSort_*_x64-setup.exe`) — Recommended for most users
-- **MSI Package** (`PeekSort_*_x64_en-US.msi`) — For enterprise / winget-style deployment
+- **MSI Package** (`PeekSort_*_x64_en-US.msi`) — For enterprise / scripted deployment
 
 > **System Requirements**: Windows 10 (1809+) or Windows 11 (x64) with Microsoft Edge WebView2 Runtime (pre-installed on Windows 11 and modern Windows 10).
+>
+> **SmartScreen Notice**: Community GitHub releases are currently unsigned, so Windows SmartScreen may show a "Windows protected your PC" prompt on first run. You can verify the `SHA256SUMS.txt` checksum in the release or build directly from source below.
 
 ---
 
@@ -150,6 +161,14 @@ PeekSort-Windows/
 └── scripts/
     └── prepare-worker-sidecar.mjs
 ```
+
+---
+
+## Also on macOS
+
+Use a Mac too? **PeekSort for macOS** is a native Swift + SwiftUI edition sharing the same offline-first design and O(1) Rust preview core, with macOS QuickLook, VideoToolbox hardware decoding, and Finder Trash integration.
+
+👉 Learn more at **[peeksort.web.app](https://peeksort.web.app)**
 
 ---
 

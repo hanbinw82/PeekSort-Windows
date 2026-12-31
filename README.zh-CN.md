@@ -6,31 +6,40 @@
 
 **纯键盘驱动、100% 纯本地离线的 Windows 文件速览与清理工作台**
 
-无需鼠标，毫秒级预览、分类归档、去重对比并安全清理成千上万个本地文件。
+像刷卡片一样纯键盘极速审阅、秒开预览、去重对比并安全清理成千上万个本地文件 —— **Rust + Tauri 2** 打造，**零 AI · 零遥测 · 零网络依赖**。
 
 [![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-2563EB.svg)](LICENSE)
 [![Platform: Windows 10/11](https://img.shields.io/badge/Platform-Windows%2010%2F11-18181B.svg)](https://github.com/hanbinw82/PeekSort-Windows/releases)
-[![Tauri 2 + Rust](https://img.shields.io/badge/Built%20with-Tauri%202%20%2B%20Rust-18181B.svg)](https://v2.tauri.app/)
+[![Built with Rust + Tauri 2](https://img.shields.io/badge/Built%20with-Rust%20%2B%20Tauri%202-18181B.svg)](https://v2.tauri.app/)
 [![100% 离线](https://img.shields.io/badge/%E7%BD%91%E7%BB%9C%E8%AF%B7%E6%B1%82-%E9%9B%B6%E8%AF%B7%E6%B1%82-167930.svg)](#隐私与安全保障)
+[![macOS 原生版](https://img.shields.io/badge/macOS-%E5%8E%9F%E7%94%9F%E7%89%88-18181B.svg)](https://peeksort.web.app)
 
-[English](README.md) · [简体中文](README.zh-CN.md)
+[English](README.md) · [简体中文](README.zh-CN.md) · [下载 Windows 安装包](https://github.com/hanbinw82/PeekSort-Windows/releases) · [macOS 原生版](https://peeksort.web.app)
 
 </div>
 
 ---
 
-## 核心特性
+## 为什么做 PeekSort？
 
-传统磁盘清理工具只展示文件名或体积树状图，让你在删除前无法确认文件内容。PeekSort 将文件整理变为**零延迟、全键盘流式决策体验**：
+在 Windows 上清理塞满几千个文件的「下载」或「桌面」一直很痛苦，因为现有工具往往只解决了一半问题：
 
-- **100% 纯本地离线 · 零 AI · 零网络请求**：不包含任何端侧/云端大模型、不集成任何统计上报 SDK、Rust 后端已彻底移除 HTTP 客户端依赖，所有文件解析完全在本地完成。
-- **毫秒级全格式预览引擎（20+ 类格式原生速览）**：
-  - **图片与相机 RAW**：PNG、JPEG、WebP、动图 GIF/WebP、SVG、TIFF、BMP、ICO、PSD，以及相机 RAW（`CR2`、`CR3`、`NEF`、`ARW`、`DNG` 等）内嵌预览图与 EXIF 解析
+| 工具 | 擅长什么 | 真正清理时的痛点 |
+| :--- | :--- | :--- |
+| **WizTree / TreeSize** | 极速扫描磁盘占用树状图 | 只看得到文件名和大小，删之前还是得一个个打开确认内容 |
+| **QuickLook / 资源管理器预览** | 单个文件空格预览 | 遇到 RAW / PSD / 压缩包内部 / 超大文本容易卡死或不支持，缺少连续清理与原子撤销流 |
+| **PeekSort** | **纯键盘流式决策 + 20+ 格式毫秒直览** | 连按 `J`/`K` 秒看文件内容，`D` 安全进回收站，`M` 多栏归档，`Z` 随时原路撤回 |
+
+### 核心特性
+
+- **100% 纯本地离线 · 可审计零联网**：不包含任何大模型推理、不集成任何统计上报、桌面端编译零 HTTP 客户端依赖，直接查看 `Cargo.toml` 即可验证。
+- **毫秒级全格式预览引擎（20+ 类格式免开外部软件）**：
+  - **图片与相机 RAW**：PNG、JPEG、WebP、动图 GIF/WebP、SVG、TIFF、BMP、ICO、PSD，以及相机 RAW（`CR2`、`CR3`、`NEF`、`ARW`、`DNG` 等）O(1) 内嵌预览图与 EXIF 提取
   - **PDF 与办公文档**：内置离线 PDF.js 渲染（打包 Adobe CMaps 与标准字体，完整支持中文电子发票/合同与日韩文档）；`DOCX`、`PPTX`、`XLSX` / `XLS` / `ODS` / `CSV` / `TSV` 多工作表预览；`ODT`、`ODP`、`RTF`、`EML`、Outlook `.msg`、韩文 `HWP` / `HWPX`、日文一太郎 `.jtd`
-  - **压缩包内单文件直览**：直接浏览并预览 `ZIP`（自动识别 `GB18030` / `Shift_JIS` / `CP949` / `Big5` 编码防乱码）、`7Z`、`RAR`、`TAR`、`TGZ`、`ZST`、`XZ`、`LZH`、`ISO` 等压缩包内文件，通过会话隔离临时目录流式解压并在切换后自动清理
-  - **设计、开发与电子书格式**：Clip Studio Paint (`.clip`)、Affinity 系列、Procreate、GoodNotes、Notability、MindNode、XMind、Jupyter Notebook (`.ipynb`)、EPUB、Kindle (`.mobi` / `.azw3`)、JSON / JSONL / Plist 树、只读 SQLite 数据表浏览器、Markdown、支持大文件 O(1) 虚拟滚动的代码视图、字幕 (`SRT` / `VTT` / `ASS`)、3D 模型 (`GLB` / `GLTF` / `OBJ` / `STL`)、字体样本，以及 `.exe` / `.msi` 安装包对比 Windows 注册表已安装软件状态
+  - **免解压直览压缩包内单文件**：直接浏览并预览 `ZIP`（自动识别 `GB18030` / `Shift_JIS` / `CP949` / `Big5` 编码防乱码）、`7Z`、`RAR`、`TAR`、`TGZ`、`ZST`、`XZ`、`LZH`、`ISO` 等压缩包内文件，通过会话隔离临时目录解压并在切换后自动清理
+  - **设计、开发、数据与电子书格式**：Clip Studio Paint (`.clip`)、Affinity 系列、Procreate、GoodNotes、Notability、MindNode、XMind、Jupyter Notebook (`.ipynb`)、EPUB、Kindle (`.mobi` / `.azw3`)、Parquet 表结构与样本行、GGUF / Safetensors 模型头元信息、JSON / JSONL / Plist 树、只读 SQLite 数据表浏览器、Markdown、支持数 GB 超大文件的 O(1) 虚拟文本/十六进制视图、字幕 (`SRT` / `VTT` / `ASS`)、3D 模型 (`GLB` / `GLTF` / `OBJ` / `STL`)、字体样本，以及 `.exe` / `.msi` 安装包对比 Windows 注册表已安装软件状态
   - **音视频**：流式播放、Symphonia 音频波形与前导静音检测、视频关键帧回退及倍速控制
-- **重复与相似文件并排对比**：自动聚合同内容重复文件与相似文件，支持并排画布、推荐保留标记、图片同步缩放与 PDF 同步翻页。
+- **重复与相似文件并排对比**：自动聚合同内容重复文件与相似版本，支持并排画布、推荐保留标记、图片同步缩放与 PDF 同步翻页。
 - **全键盘操作 + 输入法免疫**：基于硬件扫描码路由，在中/日/韩输入法及 QWERTY / QWERTZ / AZERTY 键盘下均不受干扰；核心决策键位支持自定义并自动处理冲突互换。
 - **内置 7 种界面语言**：简体中文、繁體中文、English、日本語、한국어、Deutsch、Français。
 
@@ -65,8 +74,8 @@
 2. **仅清理本次会话移入项**：绝不调用 `SHEmptyRecycleBin` 清空系统回收站，仅操作 PeekSort 当前会话移入的文件。
 3. **文件占用进程定位**：遇到 `ERROR_SHARING_VIOLATION` 时通过 Windows Restart Manager (`RmGetList`) 精确提示占用文件的进程名称。
 4. **云盘占位符保护**：集成 Windows Cloud Filter API，扫描和预览绝不误触发 OneDrive 等云盘强制下载，删除云同步文件前弹出安全提醒。
-5. **独立进程沙盒 Worker**：支持将解析核心隔离在 `peeksort-preview-worker` 独立子进程中运行，畸形文件不会导致主程序崩溃。
-6. **零网络依赖**：移除所有 HTTP/联网依赖，完全本地运行。
+5. **独立进程沙盒 Worker**：将重型二进制/格式解析隔离在 `peeksort-preview-worker` 独立子进程中运行，畸形文件触发超时或崩溃时自动隔离自愈，不拖垮主程序。
+6. **零网络依赖**：桌面端完全移除 HTTP 客户端依赖，纯本地运行。
 
 ---
 
@@ -78,6 +87,8 @@
 - **MSI 安装包**（`PeekSort_*_x64_en-US.msi`）— 适合企业批量部署
 
 > **系统要求**：Windows 10 (1809+) 或 Windows 11 (x64)，需 Microsoft Edge WebView2 运行时（Windows 11 及新版 Windows 10 已内置）。
+>
+> **SmartScreen 提示说明**：GitHub 社区构建暂未购买昂贵的 EV 代码签名证书，首次运行可能触发 Windows SmartScreen 拦截提示。可通过 Release 附带的 `SHA256SUMS.txt` 校验哈希，或按下方步骤自行从源码编译。
 
 ---
 
@@ -118,6 +129,14 @@ npm run build:with-worker
 ```
 
 生成的安装包位于 `src-tauri/target/release/bundle/{nsis,msi}/`。
+
+---
+
+## macOS 原生版
+
+如果你同时也在用 Mac，PeekSort 还提供基于 Swift + SwiftUI 打造的 **macOS 原生版**（共享同一套纯本地离线理念与 Rust O(1) 预览内核，并深度集成 macOS QuickLook、VideoToolbox 硬件解码与访达废纸篓）。
+
+👉 访问官网了解：**[peeksort.web.app](https://peeksort.web.app)**
 
 ---
 

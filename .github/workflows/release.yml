@@ -36,12 +36,16 @@ jobs:
       - name: Install frontend dependencies
         run: npm ci
 
-      - name: Verify frontend & Rust test suites
-        run: |
-          npm run build
-          npm test
-          cargo test --manifest-path preview-engine/Cargo.toml
-          cargo test --manifest-path src-tauri/Cargo.toml
+      - name: Frontend type-check, build & Vitest suite
+        run: npm run build && npm test
+
+      - name: Run preview-engine Rust tests
+        working-directory: preview-engine
+        run: cargo test
+
+      - name: Run Tauri backend Rust tests
+        working-directory: src-tauri
+        run: cargo test
 
       - name: Build Windows installers (NSIS + MSI + preview worker sidecar)
         run: npm run build:with-worker

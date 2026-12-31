@@ -209,7 +209,9 @@ describe("7-Language i18n Integrity & Legacy Limit Copy Cleanup", () => {
   });
 
   it("enforces scroll-to-reveal scrollbars (transparent at rest, revealed via data-ck-scrolling)", () => {
-    const css = fs.readFileSync(path.join(SRC_ROOT, "styles", "tokens.css"), "utf-8");
+    const css = fs
+      .readFileSync(path.join(SRC_ROOT, "styles", "tokens.css"), "utf-8")
+      .replace(/\r\n/g, "\n");
     const mainTsx = fs.readFileSync(path.join(SRC_ROOT, "main.tsx"), "utf-8");
 
     expect(css).toContain('::-webkit-scrollbar-thumb {\n  background: transparent;');

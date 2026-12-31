@@ -12,9 +12,9 @@ Triage, instant-preview, deduplicate, and safely clean thousands of local files 
 [![Platform: Windows 10/11](https://img.shields.io/badge/Platform-Windows%2010%2F11-18181B.svg)](https://github.com/hanbinw82/PeekSort-Windows/releases)
 [![Built with Rust + Tauri 2](https://img.shields.io/badge/Built%20with-Rust%20%2B%20Tauri%202-18181B.svg)](https://v2.tauri.app/)
 [![100% Offline](https://img.shields.io/badge/Network-Zero%20Requests-167930.svg)](#privacy--safety)
-[![macOS Native Edition](https://img.shields.io/badge/macOS-Native%20App-18181B.svg)](https://peeksort.web.app)
+[![macOS App Store](https://img.shields.io/badge/macOS-Mac%20App%20Store-18181B.svg)](https://apps.apple.com/us/app/photo-video-file-cleaner/id6844834485)
 
-[English](README.md) · [简体中文](README.zh-CN.md) · [Download Installer](https://github.com/hanbinw82/PeekSort-Windows/releases) · [macOS Edition](https://peeksort.web.app)
+[English](README.md) · [简体中文](README.zh-CN.md) · [Download Installer](https://github.com/hanbinw82/PeekSort-Windows/releases) · [Mac App Store](https://apps.apple.com/us/app/photo-video-file-cleaner/id6844834485)
 
 <br />
 
@@ -199,7 +199,7 @@ PeekSort-Windows/
 
 Use a Mac too? **PeekSort for macOS** is a native Swift + SwiftUI edition sharing the same offline-first design and O(1) Rust preview core, with macOS QuickLook, VideoToolbox hardware decoding, and Finder Trash integration.
 
-👉 Learn more at **[peeksort.web.app](https://peeksort.web.app)**
+👉 Download on the **[Mac App Store](https://apps.apple.com/us/app/photo-video-file-cleaner/id6844834485)**
 
 ---
 

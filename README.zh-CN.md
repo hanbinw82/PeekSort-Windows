@@ -12,9 +12,9 @@
 [![Platform: Windows 10/11](https://img.shields.io/badge/Platform-Windows%2010%2F11-18181B.svg)](https://github.com/hanbinw82/PeekSort-Windows/releases)
 [![Built with Rust + Tauri 2](https://img.shields.io/badge/Built%20with-Rust%20%2B%20Tauri%202-18181B.svg)](https://v2.tauri.app/)
 [![100% 离线](https://img.shields.io/badge/%E7%BD%91%E7%BB%9C%E8%AF%B7%E6%B1%82-%E9%9B%B6%E8%AF%B7%E6%B1%82-167930.svg)](#隐私与安全保障)
-[![macOS 原生版](https://img.shields.io/badge/macOS-%E5%8E%9F%E7%94%9F%E7%89%88-18181B.svg)](https://peeksort.web.app)
+[![macOS App Store](https://img.shields.io/badge/macOS-Mac%20App%20Store-18181B.svg)](https://apps.apple.com/us/app/photo-video-file-cleaner/id6844834485)
 
-[English](README.md) · [简体中文](README.zh-CN.md) · [下载 Windows 安装包](https://github.com/hanbinw82/PeekSort-Windows/releases) · [macOS 原生版](https://peeksort.web.app)
+[English](README.md) · [简体中文](README.zh-CN.md) · [下载 Windows 安装包](https://github.com/hanbinw82/PeekSort-Windows/releases) · [Mac App Store](https://apps.apple.com/us/app/photo-video-file-cleaner/id6844834485)
 
 <br />
 
@@ -167,7 +167,7 @@ npm run build:with-worker
 
 如果你同时也在用 Mac，PeekSort 还提供基于 Swift + SwiftUI 打造的 **macOS 原生版**（共享同一套纯本地离线理念与 Rust O(1) 预览内核，并深度集成 macOS QuickLook、VideoToolbox 硬件解码与访达废纸篓）。
 
-👉 访问官网了解：**[peeksort.web.app](https://peeksort.web.app)**
+👉 前往 **[Mac App Store 下载](https://apps.apple.com/us/app/photo-video-file-cleaner/id6844834485)**
 
 ---
 

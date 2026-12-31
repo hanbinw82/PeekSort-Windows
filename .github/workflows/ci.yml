@@ -1,0 +1,62 @@
+name: CI (Windows Build & Test)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    name: Test & Build Windows (x64)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Setup Rust stable
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Rust cache
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            preview-engine
+            src-tauri
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Frontend type-check, build & Vitest suite
+        run: npm run build && npm test
+
+      - name: Run preview-engine Rust tests
+        working-directory: preview-engine
+        run: cargo test
+
+      - name: Run Tauri backend Rust tests
+        working-directory: src-tauri
+        run: cargo test
+
+      - name: Build Windows installers with preview worker sidecar (NSIS + MSI)
+        run: npm run build:with-worker
+
+      - name: Upload Windows installer artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: PeekSort-Windows-x64-Installers
+          path: |
+            src-tauri/target/release/bundle/nsis/*.exe
+            src-tauri/target/release/bundle/msi/*.msi
+          if-no-files-found: error

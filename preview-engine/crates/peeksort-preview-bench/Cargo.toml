@@ -1,0 +1,16 @@
+[package]
+name = "peeksort-preview-bench"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Reproducible offline O(1) latency benchmark CLI for peeksort-preview-core"
+
+[[bin]]
+name = "peeksort-preview-bench"
+path = "src/main.rs"
+
+[dependencies]
+peeksort-preview-core = { path = "../peeksort-preview-core" }
+flate2 = "1.0"
+tempfile = "3"

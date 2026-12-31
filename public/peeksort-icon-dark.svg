@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" fill="none">
+  <defs>
+    <linearGradient id="bgDark" x1="512" y1="0" x2="512" y2="1024" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2C2D34"/>
+      <stop offset="100%" stop-color="#151519"/>
+    </linearGradient>
+    <filter id="keycapDropD" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#000000" flood-opacity="0.48"/>
+    </filter>
+  </defs>
+  <rect x="32" y="32" width="960" height="960" rx="224" fill="url(#bgDark)"/>
+  <g><defs>
+    <linearGradient id="wellWallD" x1="512" y1="134" x2="512" y2="890" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#050507" stop-opacity="0.88"/>
+      <stop offset="50%" stop-color="#0E0E12" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#3F3F48" stop-opacity="0.52"/>
+    </linearGradient>
+  </defs>
+  <rect x="134" y="134" width="756" height="756" rx="168" fill="url(#wellWallD)"/>
+  <rect x="150" y="150" width="724" height="724" rx="152" fill="#070709" fill-opacity="0.86"/></g>
+  <g filter="url(#keycapDropD)"><defs>
+    <linearGradient id="skirtD" x1="512" y1="166" x2="512" y2="858" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#28282E"/>
+      <stop offset="30%" stop-color="#1D1D22"/>
+      <stop offset="100%" stop-color="#111115"/>
+    </linearGradient>
+    <linearGradient id="topPlateD" x1="512" y1="198" x2="512" y2="798" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2D2D34"/>
+      <stop offset="55%" stop-color="#222228"/>
+      <stop offset="100%" stop-color="#1A1A1F"/>
+    </linearGradient>
+    <radialGradient id="dishD" cx="50%" cy="49%" r="54%" fx="50%" fy="34%">
+      <stop offset="0%" stop-color="#121216" stop-opacity="0.62"/>
+      <stop offset="60%" stop-color="#1E1E24" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#33333B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="topRimD" x1="512" y1="198" x2="512" y2="798" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.24"/>
+      <stop offset="30%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.4"/>
+    </linearGradient>
+    <filter id="plateShadowD" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+  <rect x="166" y="166" width="692" height="692" rx="136" fill="url(#skirtD)"/>
+  <rect x="212" y="198" width="600" height="600" rx="104" fill="url(#topPlateD)" filter="url(#plateShadowD)"/>
+  <rect x="212" y="198" width="600" height="600" rx="104" fill="url(#dishD)"/>
+  <rect x="214" y="200" width="596" height="596" rx="102" stroke="url(#topRimD)" stroke-width="4"/></g>
+  <g><path fill="#F4F4F5" fill-rule="evenodd" d="M 314.89 520.91 A 34.00 34.00 0 0 1 314.89 475.09 L 406.70 374.40 A 38.00 38.00 0 0 1 434.78 362.00 L 636.00 362.00 A 50.00 50.00 0 0 1 686.00 412.00 L 686.00 584.00 A 50.00 50.00 0 0 1 636.00 634.00 L 434.78 634.00 A 38.00 38.00 0 0 1 406.70 621.60 Z M 427.68 597.12 A 14.96 14.96 0 0 0 438.73 602.00 L 627.04 602.00 A 26.96 26.96 0 0 0 654.00 575.04 L 654.00 420.96 A 26.96 26.96 0 0 0 627.04 394.00 L 438.73 394.00 A 14.96 14.96 0 0 0 427.68 398.88 L 344.04 490.62 A 10.96 10.96 0 0 0 344.04 505.38 Z"/></g>
+  <g><defs>
+    <linearGradient id="cobaltMain" x1="548" y1="430" x2="548" y2="566" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+    <radialGradient id="ledDot" cx="38%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#60A5FA"/>
+      <stop offset="52%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </radialGradient>
+  </defs>
+  <!-- Hardware Caps-Lock LED dot optically aligned with left keycap dish margin -->
+  <circle cx="310" cy="294" r="21" fill="url(#ledDot)"/>
+  <!-- Bold Cobalt Blue clear cross (exact rotated rounded capsules) -->
+  <rect x="474.00" y="481.00" width="148.00" height="34.00" rx="17.00" fill="url(#cobaltMain)" transform="rotate(45 548.00 498.00)"/>
+  <rect x="474.00" y="481.00" width="148.00" height="34.00" rx="17.00" fill="url(#cobaltMain)" transform="rotate(-45 548.00 498.00)"/></g>
+</svg>

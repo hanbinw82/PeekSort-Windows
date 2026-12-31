@@ -1,0 +1,19 @@
+[package]
+name = "peeksort-preview-worker"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Out-of-process sandboxed preview worker for PeekSort (4-byte BE length-prefixed JSON IPC)"
+
+[[bin]]
+name = "peeksort-preview-worker"
+path = "src/main.rs"
+
+[dependencies]
+peeksort-preview-core = { path = "../peeksort-preview-core" }
+serde = "1"
+serde_json = "1"
+
+[dev-dependencies]
+tempfile = "3"

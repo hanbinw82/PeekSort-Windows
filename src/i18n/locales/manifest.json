@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 2,
+  "platform": "windows",
+  "defaultLanguage": "en",
+  "languages": [
+    {
+      "code": "en",
+      "nativeName": "English",
+      "file": "en.json",
+      "keyCount": 723,
+      "pluralCount": 38,
+      "sha256": "b2f512971c51099e"
+    },
+    {
+      "code": "ja",
+      "nativeName": "日本語",
+      "file": "ja.json",
+      "keyCount": 723,
+      "pluralCount": 0,
+      "sha256": "a5a81c116d1455ed"
+    },
+    {
+      "code": "ko",
+      "nativeName": "한국어",
+      "file": "ko.json",
+      "keyCount": 723,
+      "pluralCount": 0,
+      "sha256": "c1d0c8758c8ed1fd"
+    },
+    {
+      "code": "zh-Hant",
+      "nativeName": "繁體中文",
+      "file": "zh-Hant.json",
+      "keyCount": 723,
+      "pluralCount": 0,
+      "sha256": "feeb20d94ac2d7a5"
+    },
+    {
+      "code": "de",
+      "nativeName": "Deutsch",
+      "file": "de.json",
+      "keyCount": 723,
+      "pluralCount": 38,
+      "sha256": "ab763dbee5b77dbb"
+    },
+    {
+      "code": "fr",
+      "nativeName": "Français",
+      "file": "fr.json",
+      "keyCount": 723,
+      "pluralCount": 38,
+      "sha256": "16423eb3a63cd5fa"
+    },
+    {
+      "code": "zh-Hans",
+      "nativeName": "简体中文",
+      "file": "zh-Hans.json",
+      "keyCount": 723,
+      "pluralCount": 0,
+      "sha256": "eb829a8168ac53c3"
+    }
+  ]
+}

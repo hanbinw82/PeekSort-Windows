@@ -1,0 +1,713 @@
+@import "tailwindcss";
+
+/*
+ * PeekSort Design System — Restrained Graphite & Cobalt (Zero-Purple 4-Color Hierarchy)
+ * 1:1 exact tokens from PeekSort/design/peeksort_design_system.md & DesignSystem.swift
+ */
+
+:root {
+  --ck-surface: #f4f4f5;
+  --ck-surface-queue: #f7f7f8;
+  --ck-surface-miller-alt: #fafafb;
+  --ck-surface-container: #ffffff;
+  --ck-surface-container-high: #e4e4e7;
+  --ck-surface-window-bar: #fafafa;
+  --ck-on-surface: #18181b;
+  --ck-on-surface-variant: #52525b;
+  --ck-on-surface-muted: #71717a;
+  --ck-outline: #d4d4d8;
+  --ck-outline-variant: #e4e4e7;
+  --ck-glass-border: rgba(255, 255, 255, 0.88);
+  --ck-glass-outer-border: rgba(24, 24, 27, 0.085);
+  --ck-glass-bg: rgba(255, 255, 255, 0.88);
+  --ck-popover-glass-bg: rgba(250, 250, 252, 0.95);
+  --ck-modal-backdrop-bg: rgba(15, 23, 42, 0.22);
+  --ck-scrim-mid: rgba(255, 255, 255, 0.72);
+  --ck-scrim-end: rgba(255, 255, 255, 0.94);
+  --ck-hover-fill: rgba(24, 24, 27, 0.045);
+  --ck-scrollbar-hover: rgba(24, 24, 27, 0.16);
+  --ck-scrollbar-active: rgba(24, 24, 27, 0.28);
+  --ck-accent-bezel-shadow: rgba(29, 78, 216, 0.42);
+
+  --ck-primary: #18181b;
+  --ck-on-primary: #ffffff;
+  --ck-primary-accent: #27272a;
+  --ck-primary-container: #ebebef;
+  --ck-on-primary-container: #18181b;
+
+  --ck-pro-card-surface: #18181b;
+  --ck-pro-slot-hover: #27272a;
+  --ck-on-pro-card: #fafafa;
+  --ck-on-pro-card-muted: #a1a1aa;
+  --ck-on-pro-card-success: #34d399;
+  --ck-on-pro-card-warning: #fbbf24;
+  --ck-on-pro-card-danger: #f87171;
+  --ck-on-pro-card-accent: #3b82f6;
+
+  --ck-accent: #2563eb;
+  --ck-on-accent: #ffffff;
+  --ck-accent-container: #eff6ff;
+  --ck-on-accent-container: #1d4ed8;
+  --ck-accent-border: #bfdbfe;
+
+  --ck-success: #167930;
+  --ck-on-success: #ffffff;
+  --ck-success-container: #e8f8ee;
+  --ck-on-success-container: #14632b;
+
+  --ck-tank-wave-back: rgba(16, 185, 129, 0.14);
+  --ck-tank-wave-front-top: rgba(52, 211, 153, 0.2);
+  --ck-tank-wave-front-bottom: rgba(5, 150, 105, 0.3);
+  --ck-tank-wave-top-line: rgba(5, 150, 105, 0.5);
+  --ck-tank-bubble: rgba(5, 150, 105, 0.34);
+
+  --ck-danger: #d70015;
+  --ck-on-danger: #ffffff;
+  --ck-danger-container: #fdecec;
+  --ck-on-danger-container: #a60010;
+
+  --ck-warning: #c25e00;
+  --ck-on-warning: #ffffff;
+  --ck-warning-container: #fff4e6;
+  --ck-on-warning-container: #9a4a00;
+
+  /* Radius Tokens (1:1 DesignSystem.swift PeekSortTheme.Radius) */
+  --ck-radius-sm: 6px;
+  --ck-radius-regular: 8px;
+  --ck-radius-md: 12px;
+  --ck-radius-lg: 16px;
+  --ck-radius-xl: 20px;
+  --ck-radius-xxl: 24px;
+
+  /* Motion Tokens (1:1 DesignSystem.swift PeekSortTheme.Motion) */
+  --ck-motion-key-press: 80ms ease-out;
+  --ck-motion-surface-enter: 200ms cubic-bezier(0.2, 0, 0, 1);
+  --ck-motion-surface-exit: 140ms cubic-bezier(0.3, 0, 1, 1);
+  --ck-motion-fly-out: 180ms cubic-bezier(0.4, 0, 0.2, 1);
+  --ck-motion-stage-pop-in: 200ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Restrained Graphite Format Tile Palettes (1:1 macOS FileFormatIconBadge in DesignSystem.swift) */
+  --ck-fmt-tile-bg: #ffffff;
+  --ck-fmt-tile-border: rgba(228, 228, 231, 0.92);
+  --ck-fmt-ink-crimson: #9f1239;
+  --ck-fmt-ink-emerald: #166534;
+  --ck-fmt-ink-cobalt: #1e40af;
+  --ck-fmt-ink-amber: #9a3412;
+  --ck-fmt-ink-teal: #155e75;
+
+  --ck-font-sans: "Segoe UI Variable", "Segoe UI", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei UI", "Microsoft JhengHei UI", "Yu Gothic UI", "Malgun Gothic", sans-serif;
+  --ck-font-mono: "Cascadia Mono", "SF Mono", "Consolas", "PingFang SC", "Microsoft YaHei UI", "Yu Gothic UI", "Malgun Gothic", "Microsoft JhengHei UI", ui-monospace, monospace;
+
+  /* Windows Integer-Grid Typography Scale (DirectWrite / ClearType Safe — Zero Fractional .5px) */
+  --ck-text-display-lg: 36px;
+  --ck-leading-display-lg: 44px;
+  --ck-text-headline-lg: 24px;
+  --ck-leading-headline-lg: 32px;
+  --ck-text-headline-md: 18px;
+  --ck-leading-headline-md: 26px;
+  --ck-text-title-md: 15px;
+  --ck-leading-title-md: 22px;
+  --ck-text-body-md: 14px;
+  --ck-leading-body-md: 22px;
+  --ck-text-label-lg: 13px;
+  --ck-leading-label-lg: 20px;
+  --ck-text-body-sm: 12px;
+  --ck-leading-body-sm: 18px;
+  --ck-text-label-sm: 11px;
+  --ck-leading-label-sm: 16px;
+  --ck-text-mono-lg: 20px;
+  --ck-leading-mono-lg: 28px;
+  --ck-text-mono-md: 13px;
+  --ck-leading-mono-md: 18px;
+  --ck-text-mono-sm: 11px;
+  --ck-leading-mono-sm: 16px;
+}
+
+:root:lang(ja) {
+  --ck-font-sans: "Segoe UI Variable", "Segoe UI", -apple-system, BlinkMacSystemFont, "Yu Gothic UI", "Microsoft YaHei UI", "Malgun Gothic", "Microsoft JhengHei UI", sans-serif;
+  --ck-font-mono: "Cascadia Mono", "SF Mono", "Consolas", "Yu Gothic UI", "Microsoft YaHei UI", "Malgun Gothic", ui-monospace, monospace;
+}
+
+:root:lang(ko) {
+  --ck-font-sans: "Segoe UI Variable", "Segoe UI", -apple-system, BlinkMacSystemFont, "Malgun Gothic", "Microsoft YaHei UI", "Yu Gothic UI", "Microsoft JhengHei UI", sans-serif;
+  --ck-font-mono: "Cascadia Mono", "SF Mono", "Consolas", "Malgun Gothic", "Microsoft YaHei UI", "Yu Gothic UI", ui-monospace, monospace;
+}
+
+:root:lang(zh-Hant) {
+  --ck-font-sans: "Segoe UI Variable", "Segoe UI", -apple-system, BlinkMacSystemFont, "Microsoft JhengHei UI", "Microsoft YaHei UI", "Yu Gothic UI", "Malgun Gothic", sans-serif;
+  --ck-font-mono: "Cascadia Mono", "SF Mono", "Consolas", "Microsoft JhengHei UI", "Microsoft YaHei UI", "Yu Gothic UI", ui-monospace, monospace;
+}
+
+.dark {
+  --ck-surface: #16161a;
+  --ck-surface-queue: #16161a;
+  --ck-surface-miller-alt: #141418;
+  --ck-surface-container: #111114;
+  --ck-surface-container-high: #24242a;
+  --ck-surface-window-bar: #18181d;
+  --ck-on-surface: #f4f4f5;
+  --ck-on-surface-variant: #a1a1aa;
+  --ck-on-surface-muted: #8a8a94;
+  --ck-outline: #32323a;
+  --ck-outline-variant: #27272e;
+  --ck-glass-border: rgba(255, 255, 255, 0.14);
+  --ck-glass-outer-border: rgba(255, 255, 255, 0.1);
+  --ck-glass-bg: rgba(24, 24, 29, 0.86);
+  --ck-popover-glass-bg: rgba(22, 22, 27, 0.94);
+  --ck-modal-backdrop-bg: rgba(0, 0, 0, 0.48);
+  --ck-scrim-mid: rgba(17, 17, 20, 0.72);
+  --ck-scrim-end: rgba(17, 17, 20, 0.94);
+  --ck-hover-fill: rgba(255, 255, 255, 0.06);
+  --ck-scrollbar-hover: rgba(255, 255, 255, 0.16);
+  --ck-scrollbar-active: rgba(255, 255, 255, 0.28);
+  --ck-accent-bezel-shadow: rgba(30, 58, 138, 0.58);
+
+  --ck-primary: #f4f4f5;
+  --ck-on-primary: #18181b;
+  --ck-primary-accent: #d4d4d8;
+  --ck-primary-container: #27272f;
+  --ck-on-primary-container: #f4f4f5;
+
+  --ck-pro-card-surface: #1e2028;
+  --ck-pro-slot-hover: #27272a;
+  --ck-on-pro-card: #f4f4f5;
+  --ck-on-pro-card-muted: #a1a1aa;
+  --ck-on-pro-card-success: #34d399;
+  --ck-on-pro-card-warning: #fbbf24;
+  --ck-on-pro-card-danger: #f87171;
+  --ck-on-pro-card-accent: #3b82f6;
+
+  --ck-accent: #3b82f6;
+  --ck-on-accent: #ffffff;
+  --ck-accent-container: #172554;
+  --ck-on-accent-container: #93c5fd;
+  --ck-accent-border: #1e3a8a;
+
+  --ck-success: #34d399;
+  --ck-on-success: #052e16;
+  --ck-success-container: #123020;
+  --ck-on-success-container: #6ee7b7;
+
+  --ck-tank-wave-back: rgba(16, 185, 129, 0.18);
+  --ck-tank-wave-front-top: rgba(52, 211, 153, 0.22);
+  --ck-tank-wave-front-bottom: rgba(5, 150, 105, 0.34);
+  --ck-tank-wave-top-line: rgba(52, 211, 153, 0.62);
+  --ck-tank-bubble: rgba(110, 231, 183, 0.4);
+
+  --ck-danger: #f87171;
+  --ck-on-danger: #450a0a;
+  --ck-danger-container: #3a161a;
+  --ck-on-danger-container: #fca5a5;
+
+  --ck-warning: #fbbf24;
+  --ck-on-warning: #451a03;
+  --ck-warning-container: #362410;
+  --ck-on-warning-container: #fcd34d;
+
+  /* Dark Restrained Graphite Format Tile Palettes (1:1 macOS FileFormatIconBadge in DesignSystem.swift) */
+  --ck-fmt-tile-bg: #202026;
+  --ck-fmt-tile-border: rgba(39, 39, 46, 0.95);
+  --ck-fmt-ink-crimson: #fda4af;
+  --ck-fmt-ink-emerald: #86efac;
+  --ck-fmt-ink-cobalt: #93c5fd;
+  --ck-fmt-ink-amber: #fdba74;
+  --ck-fmt-ink-teal: #67e8f9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: var(--ck-font-sans);
+  font-size: var(--ck-text-body-sm);
+  line-height: var(--ck-leading-body-sm);
+  text-rendering: auto;
+  background: var(--ck-surface-container);
+  color: var(--ck-on-surface);
+}
+
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  html,
+  body,
+  #root {
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-mono-ck {
+  font-family: var(--ck-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Semantic Windows Typography Utility Classes (DirectWrite / ClearType Integer Grid) */
+.ck-type-display-lg {
+  font-family: var(--ck-font-sans);
+  font-size: var(--ck-text-display-lg);
+  line-height: var(--ck-leading-display-lg);
+  font-weight: 600;
+  letter-spacing: -0.5px;
+}
+
+.ck-type-headline-lg {
+  font-family: var(--ck-font-sans);
+  font-size: var(--ck-text-headline-lg);
+  line-height: var(--ck-leading-headline-lg);
+  font-weight: 600;
+  letter-spacing: -0.3px;
+}
+
+.ck-type-headline-md {
+  font-family: var(--ck-font-sans);
+  font-size: var(--ck-text-headline-md);
+  line-height: var(--ck-leading-headline-md);
+  font-weight: 600;
+  letter-spacing: -0.2px;
+}
+
+.ck-type-title-md {
+  font-family: var(--ck-font-sans);
+  font-size: var(--ck-text-title-md);
+  line-height: var(--ck-leading-title-md);
+  font-weight: 600;
+}
+
+.ck-type-body-md {
+  font-family: var(--ck-font-sans);
+  font-size: var(--ck-text-body-md);
+  line-height: var(--ck-leading-body-md);
+  font-weight: 400;
+}
+
+.ck-type-label-lg {
+  font-family: var(--ck-font-sans);
+  font-size: var(--ck-text-label-lg);
+  line-height: var(--ck-leading-label-lg);
+  font-weight: 500;
+}
+
+.ck-type-body-sm {
+  font-family: var(--ck-font-sans);
+  font-size: var(--ck-text-body-sm);
+  line-height: var(--ck-leading-body-sm);
+  font-weight: 400;
+}
+
+.ck-type-label-sm {
+  font-family: var(--ck-font-sans);
+  font-size: var(--ck-text-label-sm);
+  line-height: var(--ck-leading-label-sm);
+  font-weight: 500;
+  letter-spacing: 0.2px;
+}
+
+.ck-type-mono-lg {
+  font-family: var(--ck-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--ck-text-mono-lg);
+  line-height: var(--ck-leading-mono-lg);
+  font-weight: 600;
+  letter-spacing: -0.3px;
+}
+
+.ck-type-mono-md {
+  font-family: var(--ck-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--ck-text-mono-md);
+  line-height: var(--ck-leading-mono-md);
+  font-weight: 500;
+}
+
+.ck-type-mono-sm {
+  font-family: var(--ck-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--ck-text-mono-sm);
+  line-height: var(--ck-leading-mono-sm);
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+/* Floating Acrylic / Liquid Glass Layer (strictly for floating docks, confirm sheets, scan overlay, popovers) */
+.ck-floating-glass {
+  background: var(--ck-glass-bg);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid var(--ck-glass-outer-border);
+  box-shadow:
+    inset 0 1px 0 var(--ck-glass-border),
+    0 14px 32px rgba(0, 0, 0, 0.1),
+    0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.dark .ck-floating-glass {
+  box-shadow:
+    inset 0 1px 0 var(--ck-glass-border),
+    0 16px 36px rgba(0, 0, 0, 0.42),
+    0 2px 6px rgba(0, 0, 0, 0.22);
+}
+
+/* High-Clarity Optical Glass Sheet (for dense interactive floating browsers like Archive Miller Columns) */
+.ck-popover-glass {
+  background: var(--ck-popover-glass-bg);
+  backdrop-filter: blur(32px) saturate(185%);
+  -webkit-backdrop-filter: blur(32px) saturate(185%);
+  border: 1px solid var(--ck-glass-outer-border);
+  box-shadow:
+    inset 0 1px 0 var(--ck-glass-border),
+    0 24px 64px rgba(15, 23, 42, 0.18),
+    0 4px 14px rgba(15, 23, 42, 0.06);
+}
+
+.dark .ck-popover-glass {
+  box-shadow:
+    inset 0 1px 0 var(--ck-glass-border),
+    0 28px 72px rgba(0, 0, 0, 0.56),
+    0 4px 16px rgba(0, 0, 0, 0.32);
+}
+
+/* Soft Modal Backdrop (gentle background recess without muddy gray cast) */
+.ck-modal-backdrop {
+  background: var(--ck-modal-backdrop-bg);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+/* Bottom Transparent-to-Canvas Cushion Scrim behind Floating Action Dock */
+.ck-dock-scrim {
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    var(--ck-scrim-mid) 68%,
+    var(--ck-scrim-end) 100%
+  );
+}
+
+/* Horizontal Extension Strip Soft Trailing Fade Mask */
+.ck-ext-strip-mask {
+  mask-image: linear-gradient(90deg, #000 0%, #000 calc(100% - 18px), transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 calc(100% - 18px), transparent 100%);
+}
+
+/* Primary Solid CTA with subtle 1.5px tactile bezel & specular top highlight */
+.ck-accent-cta {
+  background: var(--ck-accent);
+  color: var(--ck-on-accent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 1.5px 0 var(--ck-accent-bezel-shadow);
+  transition:
+    transform var(--ck-motion-key-press),
+    filter 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ck-accent-cta:hover:not(:disabled) {
+  filter: brightness(1.04);
+}
+
+.ck-accent-cta:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* Opaque Calm Modal Surface (Settings, Shortcut Cheat Sheet, Cloud Trash Warning) */
+.ck-opaque-modal {
+  background: var(--ck-surface-container);
+  border: 1px solid var(--ck-outline);
+  box-shadow: 0 20px 56px rgba(0, 0, 0, 0.22);
+}
+
+/* 3D Physical Mechanical Keycap (1:1 from DesignSystem.swift PhysicalKeycap) */
+.ck-keycap {
+  font-family: var(--ck-font-mono);
+  font-variant-numeric: tabular-nums;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--ck-radius-regular);
+  font-weight: 600;
+  line-height: 1;
+  transition: transform var(--ck-motion-key-press), box-shadow var(--ck-motion-key-press);
+}
+
+.ck-keycap:active,
+.ck-pressable:active .ck-keycap,
+.ck-keycap-pressed {
+  transform: translateY(1.5px);
+  box-shadow: none !important;
+}
+
+.ck-pressable {
+  transition: transform var(--ck-motion-key-press), background-color 120ms ease, opacity 120ms ease;
+}
+
+.ck-pressable:active {
+  transform: scale(0.975);
+}
+
+/* Window Title Bar Controls (Option A — Restrained Desktop Chrome & Win11 Fitts's Law) */
+.ck-titlebar-brand {
+  color: var(--ck-on-surface);
+  transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ck-titlebar-brand:hover,
+.ck-titlebar-brand[aria-expanded="true"] {
+  background-color: var(--ck-hover-fill);
+}
+
+.ck-titlebar-brand-chevron {
+  color: var(--ck-on-surface-muted);
+  opacity: 0;
+  transition: opacity 150ms cubic-bezier(0.22, 1, 0.36, 1), transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ck-titlebar-brand:hover .ck-titlebar-brand-chevron,
+.ck-titlebar-brand[aria-expanded="true"] .ck-titlebar-brand-chevron {
+  opacity: 0.72;
+}
+
+.ck-titlebar-brand[aria-expanded="true"] .ck-titlebar-brand-chevron {
+  transform: rotate(180deg);
+}
+
+.ck-titlebar-icon-btn {
+  color: var(--ck-on-surface-variant);
+  transition:
+    background-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ck-titlebar-icon-btn:hover {
+  background-color: var(--ck-hover-fill);
+  color: var(--ck-on-surface);
+}
+
+.ck-titlebar-seg-group {
+  background: var(--ck-surface);
+  border: 1px solid var(--ck-outline-variant);
+}
+
+.ck-titlebar-seg-btn {
+  color: var(--ck-on-surface-muted);
+  background: transparent;
+  transition:
+    background-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ck-titlebar-seg-btn:hover {
+  color: var(--ck-on-surface);
+}
+
+.ck-titlebar-seg-btn[aria-pressed="true"] {
+  background: var(--ck-surface-container);
+  color: var(--ck-on-surface);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+.dark .ck-titlebar-seg-btn[aria-pressed="true"] {
+  background: var(--ck-surface-container-high);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+}
+
+.ck-win-caption-btn {
+  width: 42px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ck-on-surface-muted);
+  background: transparent;
+  border-radius: 0;
+  cursor: pointer;
+  transition:
+    background-color 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ck-win-caption-btn:hover {
+  background-color: var(--ck-hover-fill);
+  color: var(--ck-on-surface);
+}
+
+.ck-win-caption-close:hover {
+  background-color: var(--ck-danger);
+  color: #ffffff;
+}
+
+.dark .ck-win-caption-close:hover {
+  background-color: #c42b1c;
+  color: #ffffff;
+}
+
+/* Stage Fly-Out & Pop-In Transitions (1:1 StageFlyModifier in MainWorkbenchView.swift) */
+.ck-stage-fly {
+  transition:
+    transform var(--ck-motion-stage-pop-in),
+    opacity var(--ck-motion-stage-pop-in);
+  will-change: transform, opacity;
+}
+
+.ck-stage-fly-archive {
+  transition:
+    transform var(--ck-motion-fly-out),
+    opacity var(--ck-motion-fly-out);
+  transform: translate3d(0, -90px, 0) scale(0.82);
+  opacity: 0;
+}
+
+.ck-stage-pop-in {
+  transition:
+    transform var(--ck-motion-stage-pop-in),
+    opacity var(--ck-motion-stage-pop-in);
+  transform: translate3d(0, 6px, 0) scale(0.985);
+  opacity: 0.88;
+}
+
+/* Global scroll-to-reveal hairline scrollbars (hidden at rest, shown while scrolling or thumb drag) */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 9999px;
+}
+
+[data-ck-scrolling="true"]::-webkit-scrollbar-thumb {
+  background: var(--ck-scrollbar-hover);
+}
+
+[data-ck-scrolling="true"]::-webkit-scrollbar-thumb:hover,
+::-webkit-scrollbar-thumb:hover,
+::-webkit-scrollbar-thumb:active {
+  background: var(--ck-scrollbar-active);
+}
+
+/* Ultra-quiet 5px scroll-to-reveal hairline scrollbars for Miller Columns & Navigation Lists */
+.ck-quiet-scroll {
+  scrollbar-gutter: stable;
+}
+
+.ck-quiet-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.ck-quiet-scroll::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 9999px;
+}
+
+.ck-quiet-scroll[data-ck-scrolling="true"]::-webkit-scrollbar-thumb {
+  background: var(--ck-scrollbar-hover);
+}
+
+.ck-quiet-scroll[data-ck-scrolling="true"]::-webkit-scrollbar-thumb:hover,
+.ck-quiet-scroll::-webkit-scrollbar-thumb:hover,
+.ck-quiet-scroll::-webkit-scrollbar-thumb:active {
+  background: var(--ck-scrollbar-active);
+}
+
+/* Hide scrollbars cleanly on horizontal chip/crumb rails */
+.ck-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.ck-no-scrollbar {
+  scrollbar-width: none;
+}
+
+/* Liquid Space Tank bump, rising bubbles & float delta animations */
+@keyframes ckTankBump {
+  0% { transform: scale(1, 1); }
+  33% { transform: scale(1.022, 0.982); }
+  66% { transform: scale(0.994, 1.008); }
+  100% { transform: scale(1, 1); }
+}
+
+@keyframes ckTankBubbleRise {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(0.5);
+  }
+  20% {
+    opacity: 0.9;
+    transform: translateY(-11px) scale(0.72);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-58px) scale(1.1);
+  }
+}
+
+@keyframes ckFloatDelta {
+  0% { opacity: 0; transform: translateY(6px); }
+  18% { opacity: 1; transform: translateY(0px); }
+  80% { opacity: 1; transform: translateY(-14px); }
+  100% { opacity: 0; transform: translateY(-22px); }
+}
+
+@keyframes ckBeamSlide {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(260%); }
+}
+
+.ck-tank-bump {
+  animation: ckTankBump 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ck-tank-bubble {
+  animation: ckTankBubbleRise 900ms ease-out forwards;
+}
+
+.ck-float-delta {
+  animation: ckFloatDelta 1100ms ease-out forwards;
+}
+
+.ck-beam-slide {
+  animation: ckBeamSlide 1.35s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Accessibility: Reduce Motion */
+@media (prefers-reduced-motion: reduce) {
+  .ck-tank-bump,
+  .ck-tank-bubble,
+  .ck-float-delta,
+  .ck-beam-slide {
+    animation: none !important;
+  }
+
+  .ck-stage-fly,
+  .ck-stage-fly-archive,
+  .ck-stage-pop-in,
+  .ck-pressable,
+  .ck-accent-cta,
+  .ck-keycap,
+  .ck-titlebar-brand,
+  .ck-titlebar-brand-chevron,
+  .ck-titlebar-icon-btn,
+  .ck-titlebar-seg-btn,
+  .ck-win-caption-btn {
+    transition-duration: 0.01ms !important;
+    transform: none !important;
+  }
+}

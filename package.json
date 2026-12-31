@@ -1,0 +1,51 @@
+{
+  "name": "peeksort-windows",
+  "version": "1.0.0",
+  "description": "Keyboard-first, 100% offline file triage & cleanup workbench for Windows",
+  "license": "GPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hanbinw82/PeekSort-Windows.git"
+  },
+  "homepage": "https://github.com/hanbinw82/PeekSort-Windows#readme",
+  "bugs": {
+    "url": "https://github.com/hanbinw82/PeekSort-Windows/issues"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "prepare:worker": "node scripts/prepare-worker-sidecar.mjs",
+    "build:with-worker": "npm run prepare:worker && tauri build --config src-tauri/tauri.sidecar.conf.json",
+    "tauri": "tauri"
+  },
+  "dependencies": {
+    "@tanstack/react-virtual": "^3.13.6",
+    "@tauri-apps/api": "^2.5.0",
+    "@tauri-apps/plugin-clipboard-manager": "^2.2.2",
+    "@tauri-apps/plugin-dialog": "^2.2.1",
+    "@tauri-apps/plugin-opener": "^2.2.6",
+    "docx-preview": "^0.4.1",
+    "jszip": "^3.10.2",
+    "lucide-react": "^0.511.0",
+    "pdfjs-dist": "^4.10.38",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "three": "^0.187.0",
+    "zustand": "^5.0.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.4",
+    "@tauri-apps/cli": "^2.5.0",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@types/three": "^0.187.0",
+    "@vitejs/plugin-react": "^4.4.1",
+    "tailwindcss": "^4.1.4",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.2",
+    "vitest": "^3.1.2"
+  }
+}

@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Frontend build output
+dist/
+*.local
+
+# Rust & Tauri build artifacts
+**/target/
+src-tauri/binaries/
+src-tauri/gen/schemas/
+
+# Installers & release bundles
+release-windows/
+*.msi
+*.exe
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+
+# Secrets & certificates
+*.pem
+*.p12
+*.pfx
+*.cer
+*.key
+.env
+.env.*
+!.env.example
